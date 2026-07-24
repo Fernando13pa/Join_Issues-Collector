@@ -31,7 +31,7 @@ function buildPrioImage(task) {
 function handlePrioImageError(img) {
   img.onerror = null;
   img.dataset.prio = "medium";
-  img.src = "/assets/img/icons/Prio-medium.svg";
+  img.src = appUrl("assets/img/icons/Prio-medium.svg");
 }
 
 /**
@@ -41,9 +41,9 @@ function handlePrioImageError(img) {
  */
 function mapPrioToIcon(prio) {
   const key = normalizePrioKey(prio);
-  if (key === "urgent") return "/assets/img/icons/Prio-Urgent.svg";
-  if (key === "low") return "/assets/img/icons/Prio-low.svg";
-  return "/assets/img/icons/Prio-medium.svg";
+  if (key === "urgent") return appUrl("assets/img/icons/Prio-Urgent.svg");
+  if (key === "low") return appUrl("assets/img/icons/Prio-low.svg");
+  return appUrl("assets/img/icons/Prio-medium.svg");
 }
 
 /**

@@ -53,7 +53,7 @@ function createMoveToButton(task) {
   btn.dataset.moveToggle = "true";
   if (task?.id) btn.dataset.taskId = String(task.id);
   const img = document.createElement("img");
-  img.src = "/assets/img/icons/move-to.svg";
+  img.src = appUrl("assets/img/icons/move-to.svg");
   img.alt = "Move to";
   btn.appendChild(img);
   return btn;

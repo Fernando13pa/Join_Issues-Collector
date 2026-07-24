@@ -73,7 +73,7 @@ function showEyeIcon(input, lock, eye) {
   lock.classList.add("d-none");
   eye.classList.remove("d-none");
   eye.classList.add("input-icon-password");
-  eye.src = "/assets/img/icons/visibility_off.svg";
+  eye.src = appUrl("assets/img/icons/visibility_off.svg");
 }
 
 /**
@@ -96,8 +96,8 @@ function togglePasswordVisibility(input, eye) {
   const isHidden = input.type === "password";
   input.type = isHidden ? "text" : "password";
   eye.src = isHidden
-    ? "/assets/img/icons/visibility.svg"
-    : "/assets/img/icons/visibility_off.svg";
+    ? appUrl("assets/img/icons/visibility.svg")
+    : appUrl("assets/img/icons/visibility_off.svg");
 }
 
 /**

@@ -320,9 +320,9 @@ function appendDetailButtonContent(btn, label) {
 function getDetailActionIcon(label) {
   const key = String(label || "").toLowerCase();
   if (key === "delete")
-    return buildDetailIcon("/assets/img/icons/delete.svg", "Delete");
+    return buildDetailIcon(appUrl("assets/img/icons/delete.svg"), "Delete");
   if (key === "edit")
-    return buildDetailIcon("/assets/img/icons/edit.svg", "Edit");
+    return buildDetailIcon(appUrl("assets/img/icons/edit.svg"), "Edit");
   return null;
 }
 

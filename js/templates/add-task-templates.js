@@ -158,7 +158,7 @@ function getAddTaskSubtaskBlock() {
         data-subtask-input-action="clear"
         aria-label="Clear subtask"
       >
-        <img src="/assets/img/icons/delete.svg" alt="" aria-hidden="true" />
+        <img src="../../assets/img/icons/delete.svg" alt="" aria-hidden="true" />
       </button>
       <button
         type="button"
@@ -166,7 +166,7 @@ function getAddTaskSubtaskBlock() {
         data-subtask-input-action="save"
         aria-label="Save subtask"
       >
-        <img src="/assets/img/icons/done.svg" alt="" aria-hidden="true" />
+        <img src="../../assets/img/icons/done.svg" alt="" aria-hidden="true" />
       </button>
     </div>
     <input id="subtask-input" type="text" placeholder="Add new subtask" />

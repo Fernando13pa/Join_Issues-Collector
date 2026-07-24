@@ -139,12 +139,12 @@ function getSubtaskViewActions() {
   return [
     {
       action: "edit",
-      icon: "/assets/img/icons/edit.svg",
+      icon: appUrl("assets/img/icons/edit.svg"),
       label: "Edit subtask",
     },
     {
       action: "delete",
-      icon: "/assets/img/icons/delete.svg",
+      icon: appUrl("assets/img/icons/delete.svg"),
       label: "Delete subtask",
     },
   ];
@@ -158,12 +158,12 @@ function getSubtaskEditActions() {
   return [
     {
       action: "delete",
-      icon: "/assets/img/icons/delete.svg",
+      icon: appUrl("assets/img/icons/delete.svg"),
       label: "Delete subtask",
     },
     {
       action: "done",
-      icon: "/assets/img/icons/done.svg",
+      icon: appUrl("assets/img/icons/done.svg"),
       label: "Save subtask",
     },
   ];
