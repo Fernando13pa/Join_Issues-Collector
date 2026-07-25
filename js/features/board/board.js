@@ -210,6 +210,7 @@ async function deleteInvalidTasks(tasks) {
 function renderBoard() {
   const filtered = filterTasks(boardState.tasks, boardState.query);
   renderNoResults(boardState.query.length > 0 && filtered.length === 0);
+  renderColumn("triage", filtered);
   renderColumn("todo", filtered);
   renderColumn("inprogress", filtered);
   renderColumn("awaitfeedback", filtered);
@@ -293,6 +294,7 @@ function normalizeStatus(value) {
     .trim()
     .toLowerCase();
   const unified = v.replace(/[\s_-]+/g, "-");
+  if (unified === "triage") return "triage";
   if (unified === "todo" || unified === "to-do") return "todo";
   if (unified === "in-progress" || unified === "inprogress")
     return "inprogress";

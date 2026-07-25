@@ -107,6 +107,7 @@ async function createNewTask(state, values) {
  * @returns {Object}
  */
 function buildTaskPayload(state, values, base) {
+  const currentUser = getCurrentUser();
   return {
     ...base,
     title: values.title,
@@ -117,6 +118,8 @@ function buildTaskPayload(state, values, base) {
     assigned: state.selectedAssigned,
     dueDate: values.dueDate,
     subtasks: state.selectedSubtasks,
+    creatorType: base?.creatorType || "internal",
+    createdBy: base?.createdBy || currentUser?.name || "Team member",
   };
 }
 

@@ -212,6 +212,48 @@ body {
   gap: 22px;
 }
 
+.kpi-urgent {
+  grid-column: span 4;
+}
+
+.kpi-email {
+  grid-column: span 2;
+  padding: 22px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.kpi-urgent {
+  padding-inline: 22px;
+  gap: 14px;
+}
+
+.kpi-urgent .kpi-wide-left {
+  gap: 12px;
+}
+
+.kpi-urgent .kpi-stack {
+  align-items: center;
+  text-align: center;
+}
+
+.kpi-urgent .kpi-wide-right {
+  min-width: 0;
+  flex: 1;
+}
+
+.kpi-urgent .kpi-date,
+.kpi-urgent .kpi-sub {
+  white-space: nowrap;
+}
+.kpi-number--email {
+  color: #6c63ff;
+}
+
 .kpi-wide-left {
   display: flex;
   align-items: center;
@@ -220,6 +262,7 @@ body {
 
 .kpi-divider {
   width: 1px;
+  flex: 0 0 1px;
   height: 80px;
   background: var(--color-border-light);
 }
@@ -541,6 +584,15 @@ body {
     padding: 16px 14px;
     border-radius: 24px;
     gap: 12px;
+  }
+
+  .kpi-urgent,
+  .kpi-email {
+    grid-column: 1 / -1;
+  }
+
+  .kpi-email {
+    min-height: 112px;
   }
 
   .kpi-bottom {

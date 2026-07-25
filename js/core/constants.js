@@ -14,7 +14,11 @@ const APP_ROOT_URL = new URL('../../', document.currentScript.src);
 const appUrl = (path) => new URL(path, APP_ROOT_URL).href;
 
 const ROUTES = {
-  LOGIN: appUrl('index.html'),
+  WELCOME: appUrl('index.html'),
+  LOGIN: appUrl('html/pages/login.html'),
+  STAKEHOLDER: appUrl('html/pages/stakeholder.html'),
+  STAKEHOLDER_LIMIT: appUrl('html/pages/stakeholder-limit.html'),
+  EMAIL_REQUEST: appUrl('html/pages/email-request.html'),
   SUMMARY: appUrl('html/pages/summary.html'),
   BOARD: appUrl('html/pages/board.html'),
   CONTACTS: appUrl('html/pages/contacts.html'),
@@ -25,9 +29,10 @@ const ROUTES = {
 };
 
 const TASK_STATUS = {
+  TRIAGE: 'triage',
   TODO: 'todo',
-  IN_PROGRESS: 'in-progress',
-  AWAIT_FEEDBACK: 'await-feedback',
+  IN_PROGRESS: 'inprogress',
+  AWAIT_FEEDBACK: 'awaitfeedback',
   DONE: 'done'
 };
 
@@ -38,6 +43,6 @@ const PRIORITY = {
 };
 
 const API_CONFIG = {
-  BASE_URL: 'https://remotestorage-67778-default-rtdb.europe-west1.firebasedatabase.app',
+  BASE_URL: 'https://join-issues-collector-fernando-default-rtdb.europe-west1.firebasedatabase.app',
   TIMEOUT: 10000
 };

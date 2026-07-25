@@ -14,8 +14,8 @@
     <link rel="stylesheet" href="../../css/core/variables.css" />
     <link rel="stylesheet" href="../../css/core/base.css" />
     <link rel="stylesheet" href="../../css/components/index.css" />
-    <link rel="stylesheet" href="../../css/pages/board.css" />
-    <link rel="stylesheet" href="../../css/pages/overlay.css" />
+    <link rel="stylesheet" href="../../css/pages/board.css?v=20260725-2" />
+    <link rel="stylesheet" href="../../css/pages/overlay.css?v=20260725-2" />
   </head>
 
   <body>
@@ -71,17 +71,21 @@
 
             <!-- Board columns -->
             <div class="board-columns">
+              <!-- Triage (automatically generated email requests) -->
+              <section class="board-column" data-status="triage">
+                <div class="board-column-head">
+                  <h2 class="board-column-title">Triage</h2>
+                </div>
+
+                <div class="board-column-body" data-board-body>
+                  <div class="board-empty">No tasks in Triage</div>
+                </div>
+              </section>
+
               <!-- To do -->
               <section class="board-column" data-status="todo">
                 <div class="board-column-head">
                   <h2 class="board-column-title">To do</h2>
-                  <button
-                    class="board-column-add"
-                    type="button"
-                    aria-label="Add task to To do"
-                  >
-                    <img src="../../assets/img/icons/plus-button-1.svg" alt="" />
-                  </button>
                 </div>
 
                 <!-- IMPORTANT: data-board-body must be on the column body -->
@@ -94,13 +98,6 @@
               <section class="board-column" data-status="inprogress">
                 <div class="board-column-head">
                   <h2 class="board-column-title">In progress</h2>
-                  <button
-                    class="board-column-add"
-                    type="button"
-                    aria-label="Add task to In progress"
-                  >
-                    <img src="../../assets/img/icons/plus-button-1.svg" alt="" />
-                  </button>
                 </div>
 
                 <div class="board-column-body" data-board-body>
@@ -112,13 +109,6 @@
               <section class="board-column" data-status="awaitfeedback">
                 <div class="board-column-head">
                   <h2 class="board-column-title">Await feedback</h2>
-                  <button
-                    class="board-column-add"
-                    type="button"
-                    aria-label="Add task to Await feedback"
-                  >
-                    <img src="../../assets/img/icons/plus-button-1.svg" alt="" />
-                  </button>
                 </div>
 
                 <div class="board-column-body" data-board-body>
@@ -175,7 +165,7 @@
     <script src="../../js/features/board/draganddrop.js"></script>
     <script src="../../js/features/board/create-task-overlay.js"></script>
     <script src="../../js/features/board/create-task-actions.js"></script>
-    <script src="../../js/features/board/create-task-detail.js"></script>
+    <script src="../../js/features/board/create-task-detail.js?v=20260725-3"></script>
     <script src="../../js/features/board/create-task.js"></script>
     <script src="../../js/features/board/render-cards-meta.js"></script>
     <script src="../../js/features/board/render-cards-progress.js"></script>

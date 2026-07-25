@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Send a request | Join</title>
+  <meta name="collector-inbox-address" content="fernando13ca@gmail.com">
+  <link rel="shortcut icon" href="../../assets/img/homepage-join.svg" type="image/x-icon">
+  <link rel="stylesheet" href="../../css/core/variables.css">
+  <link rel="stylesheet" href="../../css/core/base.css">
+  <link rel="stylesheet" href="../../css/pages/issue-collector.css">
+  <script src="../../js/core/constants.js"></script>
+  <script src="../../js/features/issue-collector/issue-collector.js" defer></script>
+</head>
+
+<body class="collector-page email-page" data-collector-page="email">
+  <main class="email-shell">
+    <form class="email-composer" id="email-request-form" novalidate>
+      <header class="email-toolbar">
+        <a href="stakeholder-limit.html" class="email-back" aria-label="Back">←</a>
+        <h1>New request</h1>
+        <div class="email-mobile-actions">
+          <button type="submit" class="email-send-mobile" aria-label="Send request">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 20.5 22 12 3 3.5v6.6l13.6 1.9L3 13.9z"></path>
+            </svg>
+          </button>
+          <span class="email-menu" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="5" r="2"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+              <circle cx="12" cy="19" r="2"></circle>
+            </svg>
+          </span>
+        </div>
+      </header>
+
+      <div class="email-fields">
+        <label class="email-row">
+          <span>To</span>
+          <input type="email" id="request-to" name="to" value="fernando13ca@gmail.com" readonly>
+        </label>
+        <label class="email-row">
+          <span>Subject</span>
+          <input type="text" id="request-subject" name="subject" maxlength="140" required>
+        </label>
+        <label class="email-message">
+          <span class="sr-only">Describe your request</span>
+          <textarea id="request-message" name="message" placeholder="Describe your request…" minlength="10" required></textarea>
+        </label>
+      </div>
+
+      <div class="email-actions">
+        <button type="submit" class="email-send-desktop">Send</button>
+        <p class="email-status" id="email-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+
+    <a class="collector-button collector-button-secondary email-home" href="../../index.html">Back</a>
+  </main>
+</body>
+
+</html>

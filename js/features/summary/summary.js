@@ -96,6 +96,7 @@ function initKpi(tasks) {
     inProgress: 0,
     awaiting: 0,
     done: 0,
+    emailRequests: 0,
     urgentOpen: 0,
     nextUrgentDeadline: null,
   };
@@ -110,7 +111,25 @@ function initKpi(tasks) {
 function updateKpiForTask(kpiData, task, urgentOpenDates) {
   const status = normalizeStatus(task?.status);
   incrementStatusCount(kpiData, status);
+  if (isEmailRequest(task)) kpiData.emailRequests++;
   trackUrgentOpen(kpiData, task, status, urgentOpenDates);
+}
+
+/**
+ * Checks whether a task was created from a stakeholder email.
+ * @param {Object} task - Task data
+ * @returns {boolean} True for an email-generated request
+ */
+function isEmailRequest(task) {
+  const creatorType = String(task?.creatorType || "").trim().toLowerCase();
+  const source = String(task?.source || "").trim().toLowerCase();
+  const id = String(task?.id || "").trim().toLowerCase();
+  return (
+    creatorType === "external" ||
+    source === "email" ||
+    Boolean(task?.requesterEmail) ||
+    id.startsWith("email-")
+  );
 }
 
 /**
@@ -171,6 +190,7 @@ function renderKPIs(kpiData) {
   setText("count-done", String(kpiData.done));
   setText("count-in-progress", String(kpiData.inProgress));
   setText("count-awaiting", String(kpiData.awaiting));
+  setText("count-email-requests", String(kpiData.emailRequests));
   setText("count-urgent", String(kpiData.urgentOpen));
   if (getById("count-board")) setText("count-board", String(kpiData.board));
   setText(

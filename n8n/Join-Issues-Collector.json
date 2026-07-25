@@ -1,0 +1,461 @@
+{
+  "name": "Join-Issues-Collector",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -736,
+        -288
+      ],
+      "id": "6df0f432-4263-4a09-8bbe-59bc9eea27fb",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TibrpBubLM1qgcJo",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://join-issues-collector-fernando-default-rtdb.europe-west1.firebasedatabase.app/emailQuota/{{ $now.format('yyyy-MM-dd') }}/_total.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -464,
+        -304
+      ],
+      "id": "a2f73df5-e5ba-4ae4-8c9a-81e9a6ba1ff3",
+      "name": "Quote-Stand abfragen"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "89972e3a-4f54-4dc0-acc8-95849a7e1d16",
+              "leftValue": "={{ typeof $json === 'object' ? 0 : $json }}",
+              "rightValue": 9,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -256,
+        -288
+      ],
+      "id": "38918af1-ff4b-45a2-97df-f859edc11d0c",
+      "name": "Limit erreicht"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://join-issues-collector-fernando-default-rtdb.europe-west1.firebasedatabase.app/emailQuota/{{ $now.format('yyyy-MM-dd') }}.json",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"_total\": {{ (typeof $json === 'object' ? 0 : $json) + 1 }}\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        64,
+        -64
+      ],
+      "id": "0223a5f4-1601-4189-ab64-04cc47f848ea",
+      "name": "Zähler erhöhen"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Du bist ein Assistent, der eingehende Stakeholder-E-Mails für ein Kanban-Board analysiert.\nHeutiges Datum: {{ $now.format('yyyy-MM-dd') }}\nE-Mail-Absender: {{ $('Gmail Trigger').item.json.from.value[0].address }}\nBetreff: {{ $('Gmail Trigger').item.json.subject }}\nInhalt: {{ $('Gmail Trigger').item.json.text }}\nAnalysiere den Inhalt und bestimme:\n- category: verwende AUSSCHLIESSLICH einen dieser exakten Werte:\n  - \"userstory\" (neue Funktion/Feature gewünscht)\n  - \"technical\" (Fehler, Bug, technisches Problem)\n- title: ein kurzer, prägnanter Titel für das Ticket (max. 8 Wörter)\n- description: eine klare Zusammenfassung der Anfrage, ergänzt am Ende mit dem Hinweis \"Dieses Ticket wurde KI-generiert.\"\n- prio: \"urgent\", \"medium\" oder \"low\" — basierend auf Dringlichkeits-Schlüsselwörtern im Text\n- dueDate: gib das Datum EXAKT im Format YYYY-MM-DD zurück, basierend auf dem heutigen Datum oben. Falls im Text ein konkretes Datum oder ein relativer Zeitraum (z.B. \"nächste Woche\", \"in 3 Tagen\") genannt wird, berechne das Datum relativ zum heutigen Datum. Falls keine klare Deadline erwähnt wird, gib den JSON-Wert null zurück. Gib NIEMALS Texte wie \"none\", \"null\", \"unknown\", \"N/A\" oder einen leeren String zurück. Erfinde keine Deadline ohne Hinweis im Text.\nAntworte AUSSCHLIESSLICH mit validem JSON, ohne Markdown-Codeblöcke,",
+        "hasOutputParser": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        240,
+        -160
+      ],
+      "id": "85e836ac-7472-4b83-b12c-b0930cb50243",
+      "name": "Email-Analyse",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        112
+      ],
+      "id": "d420c81b-1c59-4d77-a0dc-a3d22e70b62e",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "7u3sFscKO8JclHue",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserAutofixing",
+      "typeVersion": 1,
+      "position": [
+        384,
+        128
+      ],
+      "id": "a843e6d9-cfd9-458b-ab97-f8d5f3fb96a4",
+      "name": "Auto-fixing Output Parser"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        320,
+        336
+      ],
+      "id": "f97d2026-b3f1-4623-aab6-a7d670c123ab",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "7u3sFscKO8JclHue",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"category\": \"technical\",\n  \"title\": \"Improve mobile navigation\",\n  \"description\": \"The mobile navigation does not close correctly. Dieses Ticket wurde KI-generiert.\",\n  \"prio\": \"medium\",\n  \"dueDate\": \"2026-08-01\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        640,
+        304
+      ],
+      "id": "39d65f29-9c7f-4eed-9473-85b167f363e4",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://join-issues-collector-fernando-default-rtdb.europe-west1.firebasedatabase.app/tasks/{{ $json.id }}.json",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        768,
+        -96
+      ],
+      "id": "b295b799-d1f7-4004-993c-9352b3d003fc",
+      "name": "Task in Firebase",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const output = $json.output || {};\n\nconst gmailItem = $('Gmail Trigger').item.json;\nconst requesterEmail = gmailItem.from.value[0].address;\nconst requesterName = gmailItem.from.value[0].name || requesterEmail;\n\nconst item = {\n  id: `email-${Date.now()}`,\n  title: output.title || \"Untitled\",\n  description: output.description || \"\",\n  category: output.category || \"technical\",\n  status: \"triage\",\n  creatorType: \"external\",\n  prio: output.prio || \"medium\",\n  assigned: [],\n  subtasks: [],\n  source: \"email\",\n  requesterEmail,\n  requesterName,\n  createdBy: \"n8n-ai\",\n  createdAt: new Date().toISOString()\n};\n\nconst dueDateValue = String(output.dueDate || \"\").trim();\nif (/^\\d{4}-\\d{2}-\\d{2}$/.test(dueDateValue)) {\n  item.dueDate = dueDateValue;\n}\n\nreturn { json: item };"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        576,
+        -224
+      ],
+      "id": "6669a5c1-65a8-414b-b472-b2460533f45c",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Code in JavaScript').item.json.requesterEmail }}",
+        "subject": "Deine Anfrage wurde erhalten",
+        "message": "=Hallo,  vielen Dank für deine Nachricht! Dein Anliegen \"{{ $json.title }}\" wurde erfolgreich als Ticket in unserem Board registriert.  Wir melden uns, sobald sich der Status ändert.  Viele Grüße Das Team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        992,
+        -352
+      ],
+      "id": "e1b15308-ba7e-4692-a740-35a24c3d2b97",
+      "name": "Send a message",
+      "webhookId": "d1d287da-9756-4eac-b134-e2262c16063c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TibrpBubLM1qgcJo",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Gmail Trigger').item.json.from.value[0].address }}",
+        "subject": "Tageslimit erreicht",
+        "message": "Hallo,  leider haben wir heute bereits das Tageslimit von 10 Anfragen erreicht. Dein Anliegen konnte daher nicht automatisch als Ticket angelegt werden.  Bitte versuche es morgen erneut, oder wende dich direkt an unser Team.  Viele Grüße Das Team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        64,
+        -288
+      ],
+      "id": "ef927f88-7ff9-45fd-868d-aa5de825eb75",
+      "name": "Send a message1",
+      "webhookId": "c8754153-d8e9-4a47-bbad-1327ed904fae",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TibrpBubLM1qgcJo",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Code in JavaScript').item.json.requesterEmail }}",
+        "subject": "Wir haben deine Anfrage erhalten",
+        "message": "Hallo,  vielen Dank für deine Nachricht. Unser Team hat sie erhalten und wird sich zeitnah bei dir melden.  Viele Grüße Das Team",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1008,
+        128
+      ],
+      "id": "cdfd2c25-5647-4aba-8370-6f89e90084a4",
+      "name": "Send a message2",
+      "webhookId": "b7b09ae4-4481-42d3-8d2e-f71fd82c10de",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TibrpBubLM1qgcJo",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "join-issue-request",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -768,
+        -80
+      ],
+      "id": "fd776e9e-5563-4b2e-a0aa-155e83b32a54",
+      "name": "Webhook",
+      "webhookId": "b11405b7-aefc-4654-9357-6212864b6205"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Quote-Stand abfragen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Quote-Stand abfragen": {
+      "main": [
+        [
+          {
+            "node": "Limit erreicht",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit erreicht": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Zähler erhöhen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zähler erhöhen": {
+      "main": [
+        [
+          {
+            "node": "Email-Analyse",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Email-Analyse",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto-fixing Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Email-Analyse",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Auto-fixing Output Parser",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Auto-fixing Output Parser",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email-Analyse": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Task in Firebase",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Task in Firebase": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "8d98f74f-88bd-45ad-86bb-f0ec7360f4c3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "670539d149468006da5479779d687d12506d12f2db4f214aa15c3fe4c19c0158"
+  },
+  "nodeGroups": [],
+  "id": "bUh0P65NztCBaX2i",
+  "tags": []
+}
