@@ -11,13 +11,15 @@
           ]
         },
         "simple": false,
-        "filters": {},
+        "filters": {
+          "q": "-from:fernando13ca@gmail.com -label:erledigt -label:zu-bearbeiten"
+        },
         "options": {}
       },
       "type": "n8n-nodes-base.gmailTrigger",
       "typeVersion": 1.4,
       "position": [
-        -736,
+        -848,
         -288
       ],
       "id": "6df0f432-4263-4a09-8bbe-59bc9eea27fb",
@@ -37,8 +39,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
       "position": [
-        -464,
-        -304
+        -640,
+        -288
       ],
       "id": "a2f73df5-e5ba-4ae4-8c9a-81e9a6ba1ff3",
       "name": "Quote-Stand abfragen"
@@ -70,7 +72,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        -256,
+        -432,
         -288
       ],
       "id": "38918af1-ff4b-45a2-97df-f859edc11d0c",
@@ -88,8 +90,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
       "position": [
-        64,
-        -64
+        -224,
+        -256
       ],
       "id": "0223a5f4-1601-4189-ab64-04cc47f848ea",
       "name": "Zähler erhöhen"
@@ -104,8 +106,8 @@
       "type": "@n8n/n8n-nodes-langchain.agent",
       "typeVersion": 3.1,
       "position": [
-        240,
-        -160
+        16,
+        -112
       ],
       "id": "85e836ac-7472-4b83-b12c-b0930cb50243",
       "name": "Email-Analyse",
@@ -113,13 +115,14 @@
     },
     {
       "parameters": {
+        "modelName": "models/gemini-2.5-flash",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.1,
       "position": [
-        240,
-        112
+        16,
+        128
       ],
       "id": "d420c81b-1c59-4d77-a0dc-a3d22e70b62e",
       "name": "Google Gemini Chat Model",
@@ -137,21 +140,22 @@
       "type": "@n8n/n8n-nodes-langchain.outputParserAutofixing",
       "typeVersion": 1,
       "position": [
-        384,
-        128
+        224,
+        144
       ],
       "id": "a843e6d9-cfd9-458b-ab97-f8d5f3fb96a4",
       "name": "Auto-fixing Output Parser"
     },
     {
       "parameters": {
+        "modelName": "models/gemini-2.5-flash",
         "options": {}
       },
       "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
       "typeVersion": 1.1,
       "position": [
-        320,
-        336
+        144,
+        352
       ],
       "id": "f97d2026-b3f1-4623-aab6-a7d670c123ab",
       "name": "Google Gemini Chat Model1",
@@ -169,8 +173,8 @@
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.3,
       "position": [
-        640,
-        304
+        336,
+        336
       ],
       "id": "39d65f29-9c7f-4eed-9473-85b167f363e4",
       "name": "Structured Output Parser"
@@ -187,8 +191,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
       "position": [
-        768,
-        -96
+        576,
+        -384
       ],
       "id": "b295b799-d1f7-4004-993c-9352b3d003fc",
       "name": "Task in Firebase",
@@ -197,13 +201,13 @@
     {
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "const output = $json.output || {};\n\nconst gmailItem = $('Gmail Trigger').item.json;\nconst requesterEmail = gmailItem.from.value[0].address;\nconst requesterName = gmailItem.from.value[0].name || requesterEmail;\n\nconst item = {\n  id: `email-${Date.now()}`,\n  title: output.title || \"Untitled\",\n  description: output.description || \"\",\n  category: output.category || \"technical\",\n  status: \"triage\",\n  creatorType: \"external\",\n  prio: output.prio || \"medium\",\n  assigned: [],\n  subtasks: [],\n  source: \"email\",\n  requesterEmail,\n  requesterName,\n  createdBy: \"n8n-ai\",\n  createdAt: new Date().toISOString()\n};\n\nconst dueDateValue = String(output.dueDate || \"\").trim();\nif (/^\\d{4}-\\d{2}-\\d{2}$/.test(dueDateValue)) {\n  item.dueDate = dueDateValue;\n}\n\nreturn { json: item };"
+        "jsCode": "/**\n * Builds the Firebase ticket object from the AI-parsed output plus the\n * original Gmail message.\n *\n * Deduplication: the ticket id is derived from Gmail's own message id\n * (stable per email), not Date.now(). Since \"Task in Firebase\" writes\n * with PUT /tasks/{id}.json, if the Gmail Trigger ever fires twice for\n * the same message, the second write overwrites the same record instead\n * of creating a duplicate ticket.\n */\nconst output = $json.output || {};\n\n// Gmail Trigger is the only source now (the stakeholder form uses a real\n// mailto: email, which also arrives here) — no fallback needed.\nconst gmailItem = $('Gmail Trigger').item.json;\nconst requesterEmail = gmailItem.from.value[0].address;\nconst requesterName = gmailItem.from.value[0].name || requesterEmail;\n\n// Gmail's own message id: stable across retries, used as the dedup key.\nconst gmailMessageId = gmailItem.id;\n\n/**\n * Ticket object matching the Firebase schema consumed by the board\n * (TASK_STATUS.TRIAGE, creatorType \"external\", category normalization\n * in render-cards-meta.js, etc.).\n */\nconst item = {\n  id: `email-${gmailMessageId}`,\n  title: output.title || \"Untitled\",\n  description: output.description || \"\",\n  category: output.category || \"technical\",\n  status: \"triage\",\n  creatorType: \"external\",\n  prio: output.prio || \"medium\",\n  assigned: [],\n  subtasks: [],\n  source: \"email\",\n  requesterEmail,\n  requesterName,\n  createdBy: \"n8n-ai\",\n  createdAt: new Date().toISOString()\n};\n\n// Only attach dueDate when the AI returned a strict YYYY-MM-DD value —\n// avoids \"null\"/\"none\"/empty-string placeholders leaking into Firebase.\nconst dueDateValue = String(output.dueDate || \"\").trim();\nif (/^\\d{4}-\\d{2}-\\d{2}$/.test(dueDateValue)) {\n  item.dueDate = dueDateValue;\n}\n\nreturn { json: item };"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        576,
-        -224
+        352,
+        -352
       ],
       "id": "6669a5c1-65a8-414b-b472-b2460533f45c",
       "name": "Code in JavaScript"
@@ -218,8 +222,8 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        992,
-        -352
+        928,
+        -416
       ],
       "id": "e1b15308-ba7e-4692-a740-35a24c3d2b97",
       "name": "Send a message",
@@ -241,8 +245,8 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        64,
-        -288
+        -240,
+        -432
       ],
       "id": "ef927f88-7ff9-45fd-868d-aa5de825eb75",
       "name": "Send a message1",
@@ -256,7 +260,7 @@
     },
     {
       "parameters": {
-        "sendTo": "={{ $('Code in JavaScript').item.json.requesterEmail }}",
+        "sendTo": "={{ $('Gmail Trigger').item.json.from.value[0].address }}",
         "subject": "Wir haben deine Anfrage erhalten",
         "message": "Hallo,  vielen Dank für deine Nachricht. Unser Team hat sie erhalten und wird sich zeitnah bei dir melden.  Viele Grüße Das Team",
         "options": {}
@@ -264,8 +268,8 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        1008,
-        128
+        864,
+        320
       ],
       "id": "cdfd2c25-5647-4aba-8370-6f89e90084a4",
       "name": "Send a message2",
@@ -286,12 +290,101 @@
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.1,
       "position": [
-        -768,
-        -80
+        -864,
+        -16
       ],
       "id": "fd776e9e-5563-4b2e-a0aa-155e83b32a54",
       "name": "Webhook",
       "webhookId": "b11405b7-aefc-4654-9357-6212864b6205"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://join-issues-collector-fernando-default-rtdb.europe-west1.firebasedatabase.app/errorLog.json",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"occurredAt\": \"{{ $now.toISO() }}\",\n  \"errorMessage\": \"{{ $json.error || 'Unknown error' }}\",\n  \"gmailMessageId\": \"{{ $('Gmail Trigger').item.json.id }}\",\n  \"requesterEmail\": \"{{ $('Gmail Trigger').item.json.from.value[0].address }}\",\n  \"subject\": \"{{ $('Gmail Trigger').item.json.subject }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        1056,
+        -64
+      ],
+      "id": "9e27a139-daa8-4d59-95f7-fe82ef26d43a",
+      "name": "LogError"
+    },
+    {
+      "parameters": {
+        "sendTo": "fernando13ca@gmail.com",
+        "subject": "=⚠️ Ticket-Bot Fehler: {{ $json.error || 'Unbekannter Fehler' }}",
+        "message": "=Ein Fehler ist im Join-Issues-Collector Workflow aufgetreten.  Fehler: {{ $json.error || 'Unbekannt' }} E-Mail von: {{ $('Gmail Trigger').item.json.from.value[0].address }} Betreff: {{ $('Gmail Trigger').item.json.subject }} Zeitpunkt: {{ $now.format('yyyy-MM-dd HH:mm') }}  Bitte manuell prüfen — dieses Ticket wurde NICHT automatisch erstellt.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        816,
+        -192
+      ],
+      "id": "88bcb584-55b8-4d34-953b-9a4390ba84fc",
+      "name": "Alert Team",
+      "webhookId": "bfac6a23-9e04-4785-8f9b-f12397739ad5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TibrpBubLM1qgcJo",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_6"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1072,
+        320
+      ],
+      "id": "cd3dbb05-bee2-48f2-9469-f95ccc751498",
+      "name": "Zu-bearbeiten",
+      "webhookId": "52d4592f-4e9d-4545-906c-82eca48341b9",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TibrpBubLM1qgcJo",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "labelIds": [
+          "Label_5"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1136,
+        -416
+      ],
+      "id": "017d11ef-a88f-4e0b-86ab-f11934079d16",
+      "name": "Erledigt",
+      "webhookId": "5421639e-b756-4aef-b8ac-33d9180b1953",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "TibrpBubLM1qgcJo",
+          "name": "Gmail account"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -402,7 +495,7 @@
         ],
         [
           {
-            "node": "Send a message2",
+            "node": "Alert Team",
             "type": "main",
             "index": 0
           }
@@ -431,7 +524,7 @@
         ],
         [
           {
-            "node": "Send a message2",
+            "node": "Alert Team",
             "type": "main",
             "index": 0
           }
@@ -439,6 +532,55 @@
       ]
     },
     "Webhook": {
+      "main": [
+        []
+      ]
+    },
+    "LogError": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert Team": {
+      "main": [
+        [
+          {
+            "node": "LogError",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Erledigt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message2": {
+      "main": [
+        [
+          {
+            "node": "Zu-bearbeiten",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Erledigt": {
       "main": [
         []
       ]
@@ -450,7 +592,7 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "8d98f74f-88bd-45ad-86bb-f0ec7360f4c3",
+  "versionId": "764175d5-5e00-4fc9-8801-86d765f7f23e",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "670539d149468006da5479779d687d12506d12f2db4f214aa15c3fe4c19c0158"

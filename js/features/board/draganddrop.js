@@ -141,7 +141,7 @@ function applyStatusChange(task, status) {
  */
 async function persistStatusChange(task, previous, status) {
   try {
-    await TaskService.update(task.id, task);
+    await TaskService.patch(task.id, { status });
   } catch (error) {
     rollbackStatus(task, previous);
   }

@@ -11,6 +11,7 @@ const TaskService = {
   get: (id) => loadData(COLLECTIONS.TASKS, id),
   create: (taskData) => saveData(COLLECTIONS.TASKS, taskData, taskData.id),
   update: (id, taskData) => updateData(COLLECTIONS.TASKS, id, taskData),
+  patch: (id, partialData) => patchData(COLLECTIONS.TASKS, id, partialData),
   delete: (id) => deleteData(COLLECTIONS.TASKS, id),
 };
 
@@ -142,6 +143,20 @@ async function saveData(collection, data, id = null) {
  */
 async function updateData(collection, id, data) {
   return await firebaseRequest(`${collection}/${id}`, { method: "PUT", data });
+}
+
+/**
+ * Partially updates data in Firebase (merges fields, does not overwrite
+ * the whole record). Use this instead of updateData() whenever only a
+ * subset of fields is known/changed, so fields written by other systems
+ * (e.g. n8n's lastNotifiedStatus) are preserved.
+ * @param {string} collection - Collection name
+ * @param {string} id - Document ID
+ * @param {any} data - Partial data to merge
+ * @returns {Promise<any|null>} Response or null
+ */
+async function patchData(collection, id, data) {
+  return await firebaseRequest(`${collection}/${id}`, { method: "PATCH", data });
 }
 
 /**
