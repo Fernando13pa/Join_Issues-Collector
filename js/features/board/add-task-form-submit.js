@@ -87,10 +87,34 @@ function setCreateButtonBusy(state, busy) {
 
 /**
  * Updates an existing task.
+ * Uses PATCH (not PUT) with only the editable fields, so background writes
+ * from other systems (e.g. n8n's lastNotifiedStatus) are never clobbered by
+ * a stale in-memory copy of the task.
  */
 async function updateExistingTask(state, values) {
-  const updatedTask = buildTaskPayload(state, values, state.task);
-  await TaskService.update(state.task.id, updatedTask);
+  const patchPayload = buildTaskPatchPayload(state, values, state.task);
+  await TaskService.patch(state.task.id, patchPayload);
+}
+
+/**
+ * Builds the partial payload for editing an existing task (no stale
+ * base-object spread — only the fields the edit form can actually change).
+ * @returns {Object}
+ */
+function buildTaskPatchPayload(state, values, base) {
+  const currentUser = getCurrentUser();
+  return {
+    title: values.title,
+    description: values.description,
+    status: values.status,
+    category: values.category,
+    prio: state.selectedPrio,
+    assigned: state.selectedAssigned,
+    dueDate: values.dueDate,
+    subtasks: state.selectedSubtasks,
+    creatorType: base?.creatorType || "internal",
+    createdBy: base?.createdBy || currentUser?.name || "Team member",
+  };
 }
 
 /**

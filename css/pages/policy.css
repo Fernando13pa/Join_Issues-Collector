@@ -220,6 +220,232 @@
   }
 }
 
+/* External policy pages follow the compact mobile Figma layout.
+   Authenticated navigation and desktop policy cards remain unchanged. */
+@media (max-width: 600px) {
+  body.guest-mode.policy-document-page .topbar {
+    height: 80px;
+  }
+
+  body.guest-mode.policy-document-page .topbar-inner {
+    padding: 0 16px;
+  }
+
+  body.guest-mode.policy-document-page .topbar-logo {
+    width: clamp(30px, 8vw, 34px);
+    height: clamp(38px, 10vw, 42px);
+  }
+
+  body.guest-mode.policy-document-page .topbar-actions,
+  body.guest-mode.policy-document-page .topbar-title {
+    display: none;
+  }
+
+  body.guest-mode.policy-document-page .page-column {
+    padding-bottom: 80px;
+  }
+
+  body.guest-mode.policy-document-page .policy-page {
+    padding:
+      clamp(38px, 6.5vh, 56px)
+      16px
+      clamp(24px, 4vh, 36px);
+    background: var(--color-bg-primary);
+  }
+
+  body.guest-mode.policy-document-page .policy {
+    width: 100%;
+    max-width: none;
+  }
+
+  body.guest-mode.policy-document-page .policy--paper {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  body.guest-mode.policy-document-page .policy--paper::before {
+    display: none;
+  }
+
+  body.guest-mode.policy-document-page .policy-header {
+    align-items: center;
+    gap: 12px;
+    padding: 0;
+    margin: 0 0 clamp(34px, 5.5vh, 48px);
+    border: 0;
+  }
+
+  body.guest-mode.policy-document-page .policy-header > div {
+    min-width: 0;
+  }
+
+  body.guest-mode.policy-document-page .policy-title {
+    font-size: clamp(42px, 11.2vw, 48px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+
+  body.guest-mode.policy-document-page .policy-meta,
+  body.guest-mode.policy-document-page .policy-toc {
+    display: none;
+  }
+
+  body.guest-mode.policy-document-page .policy-back {
+    width: 40px;
+    height: 40px;
+    margin-left: auto;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    color: var(--color-accent);
+    font-size: 30px;
+  }
+
+  body.guest-mode.policy-document-page .policy-back:hover {
+    box-shadow: none;
+    background: transparent;
+  }
+
+  body.guest-mode.policy-document-page .policy-section {
+    margin: 0 0 clamp(30px, 5vh, 42px);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  body.guest-mode.policy-document-page .policy-section::before {
+    display: none;
+  }
+
+  body.guest-mode.policy-document-page .policy-section h2 {
+    padding: 0;
+    margin: 0 0 8px;
+    border: 0;
+    font-size: clamp(24px, 6.5vw, 28px);
+    line-height: 1.12;
+  }
+
+  body.guest-mode.policy-document-page .policy-section h3 {
+    margin: 18px 0 6px;
+    font-size: clamp(18px, 5vw, 21px);
+    line-height: 1.2;
+  }
+
+  body.guest-mode.policy-document-page .policy-section p,
+  body.guest-mode.policy-document-page .policy-section li,
+  body.guest-mode.policy-document-page .policy-address,
+  body.guest-mode.policy-document-page .policy-footnote {
+    font-size: clamp(16px, 4.2vw, 18px);
+    line-height: 1.18;
+  }
+
+  body.guest-mode.policy-document-page .policy-section p {
+    margin: 6px 0;
+  }
+
+  body.guest-mode.policy-document-page .policy-section ul {
+    margin: 6px 0 10px;
+    padding-left: 24px;
+  }
+
+  body.guest-mode.policy-document-page .policy-section li {
+    margin: 1px 0;
+  }
+
+  body.guest-mode.policy-document-page #nav-bar-placeholder > .nav-bar {
+    height: 80px;
+    padding: 0 8px;
+  }
+
+  body.guest-mode.policy-document-page .nav-links {
+    display: grid;
+    grid-template-columns: minmax(92px, 1.15fr) minmax(218px, 2fr);
+    align-items: stretch;
+    justify-content: stretch;
+  }
+
+  body.guest-mode.policy-document-page .nav-links nav {
+    min-width: 0;
+    padding: 0;
+  }
+
+  body.guest-mode.policy-document-page .nav-links nav a {
+    width: 100%;
+    height: 76px;
+    padding: 6px 4px;
+    border-radius: 16px;
+    gap: 2px;
+  }
+
+  body.guest-mode.policy-document-page .nav-links nav img {
+    width: 25px;
+    height: 25px;
+  }
+
+  body.guest-mode.policy-document-page .nav-links nav p {
+    font-size: clamp(14px, 4vw, 16px);
+  }
+
+  body.guest-mode.policy-document-page .footer-links {
+    min-width: 0;
+    height: 80px;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+  }
+
+  body.guest-mode.policy-document-page .footer-links a {
+    min-width: 0;
+    height: 76px;
+    flex: 1 1 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    border-radius: 16px;
+    color: #fff;
+    font-size: clamp(14px, 3.8vw, 16px);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  body.guest-mode.privacy-policy-page
+    .footer-links
+    a[href="privacy-policy.html"],
+  body.guest-mode.legal-notice-page
+    .footer-links
+    a[href="legal-notice.html"] {
+    background: var(--nav-active);
+  }
+}
+
+@media (max-width: 360px) {
+  body.guest-mode.policy-document-page .page-column {
+    padding-bottom: 76px;
+  }
+
+  body.guest-mode.policy-document-page #nav-bar-placeholder > .nav-bar,
+  body.guest-mode.policy-document-page .footer-links {
+    height: 76px;
+  }
+
+  body.guest-mode.policy-document-page .nav-links {
+    grid-template-columns: minmax(82px, 1fr) minmax(194px, 2fr);
+  }
+
+  body.guest-mode.policy-document-page .nav-links nav a,
+  body.guest-mode.policy-document-page .footer-links a {
+    height: 72px;
+  }
+}
 
 
 

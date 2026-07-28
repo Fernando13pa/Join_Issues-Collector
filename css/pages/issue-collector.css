@@ -1092,3 +1092,233 @@
     display: none;
   }
 }
+
+/* Fluid stakeholder layouts.
+   The desktop composition above remains untouched. */
+@media (max-width: 900px) {
+  .stakeholder-page .stakeholder-shell {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding:
+      clamp(24px, 4vh, 36px)
+      clamp(20px, 5vw, 38px)
+      clamp(22px, 3.5vh, 32px);
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .stakeholder-page .stakeholder-header {
+    min-height: 0;
+  }
+
+  .stakeholder-page .collector-logo img {
+    width: clamp(64px, 16vw, 90px);
+  }
+
+  .stakeholder-page .stakeholder-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: clamp(56px, 8vh, 88px) auto 0;
+    padding: 0;
+  }
+
+  .stakeholder-page .stakeholder-title-row,
+  .stakeholder-page .stakeholder-grid {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .stakeholder-page .stakeholder-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .stakeholder-page .stakeholder-content h1 {
+    margin: 0;
+    font-size: clamp(40px, 9vw, 58px);
+    line-height: 1.1;
+  }
+
+  .stakeholder-page .collector-back {
+    position: static;
+    width: clamp(22px, 5vw, 28px);
+    height: clamp(22px, 5vw, 28px);
+    margin: 0;
+  }
+
+  .stakeholder-page .request-counter {
+    position: static;
+    margin: clamp(2px, 0.8vh, 7px) 0 0;
+    font-size: clamp(18px, 4vw, 22px);
+  }
+
+  .stakeholder-page .stakeholder-grid {
+    display: block;
+  }
+
+  .stakeholder-page .stakeholder-copy h2 {
+    margin: clamp(24px, 4vh, 36px) 0 0;
+    font-size: clamp(24px, 5.6vw, 34px);
+    line-height: 1.15;
+  }
+
+  .stakeholder-page .stakeholder-hero-mobile {
+    width: min(65vw, 292px);
+    max-height: none;
+    display: block;
+    margin:
+      clamp(28px, 4vh, 38px)
+      auto
+      clamp(34px, 5vh, 46px);
+  }
+
+  .stakeholder-page .stakeholder-copy p,
+  .stakeholder-page .stakeholder-copy .limit-description {
+    width: 100%;
+    margin: 0 0 clamp(14px, 2vh, 18px);
+    font-size: clamp(16px, 3.7vw, 20px);
+    line-height: 1.25;
+    text-align: justify;
+  }
+
+  .stakeholder-page .stakeholder-cta {
+    width: fit-content;
+    min-height: clamp(50px, 7vh, 64px);
+    margin: clamp(38px, 6vh, 54px) auto 0;
+    padding: clamp(12px, 1.8vh, 16px) clamp(24px, 6vw, 32px);
+    font-size: clamp(18px, 4.5vw, 24px);
+  }
+
+  .stakeholder-page .collector-footer {
+    position: static;
+    justify-self: center;
+    margin-top: clamp(46px, 7vh, 70px);
+    transform: none;
+    gap: clamp(28px, 7vw, 38px);
+    font-size: clamp(15px, 3.8vw, 17px);
+  }
+
+  .stakeholder-limit-page .stakeholder-copy .limit-notice {
+    width: 100%;
+    min-height: clamp(52px, 7vh, 58px);
+    margin: clamp(24px, 3.5vh, 32px) 0 0;
+    padding: 12px 14px;
+    font-size: clamp(16px, 3.7vw, 20px);
+    line-height: 1.25;
+  }
+
+  .stakeholder-limit-page .stakeholder-hero-mobile {
+    width: min(62vw, 276px);
+    margin:
+      clamp(28px, 4vh, 36px)
+      auto
+      clamp(18px, 3vh, 28px);
+  }
+
+  .stakeholder-limit-page .stakeholder-copy .limit-description {
+    margin: 0;
+    text-align: left;
+  }
+
+  .stakeholder-limit-page .limit-cta {
+    margin-top: clamp(42px, 6vh, 54px);
+  }
+
+  .stakeholder-limit-page .collector-footer {
+    margin-top: clamp(54px, 8vh, 76px);
+  }
+}
+
+@media (max-width: 600px) {
+  .stakeholder-page .collector-logo img {
+    width: clamp(58px, 15vw, 64px);
+  }
+
+  .stakeholder-page .stakeholder-content {
+    margin-top: clamp(38px, 5vh, 52px);
+  }
+
+  .stakeholder-page .stakeholder-content h1 {
+    font-size: clamp(40px, 10vw, 44px);
+  }
+
+  .stakeholder-page .stakeholder-copy h2 {
+    margin-top: clamp(22px, 3vh, 28px);
+    font-size: clamp(23px, 5.5vw, 25px);
+  }
+
+  .stakeholder-page .stakeholder-copy p,
+  .stakeholder-page .stakeholder-copy .limit-description {
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  .stakeholder-page .stakeholder-hero-mobile {
+    margin-top: clamp(24px, 3.5vh, 32px);
+    margin-bottom: clamp(26px, 4vh, 36px);
+  }
+
+  .stakeholder-page .stakeholder-cta {
+    min-height: clamp(50px, 6.5vh, 56px);
+    margin-top: clamp(32px, 4.5vh, 42px);
+    font-size: clamp(17px, 4.2vw, 19px);
+  }
+
+  .stakeholder-page .collector-footer {
+    margin-top: clamp(24px, 3.5vh, 34px);
+  }
+
+  .stakeholder-limit-page .stakeholder-copy .limit-notice {
+    margin-top: clamp(22px, 3vh, 28px);
+  }
+
+  .stakeholder-limit-page .limit-cta {
+    margin-top: clamp(34px, 5vh, 44px);
+  }
+
+  .stakeholder-limit-page .collector-footer {
+    margin-top: clamp(28px, 4vh, 38px);
+  }
+}
+
+@media (max-width: 600px) and (max-height: 760px) {
+  .stakeholder-page .stakeholder-shell {
+    padding-top: clamp(16px, 2.5vh, 20px);
+    padding-bottom: clamp(16px, 2.5vh, 20px);
+  }
+
+  .stakeholder-page .collector-logo img {
+    width: clamp(56px, 14vw, 64px);
+  }
+
+  .stakeholder-page .stakeholder-content {
+    margin-top: clamp(30px, 5vh, 38px);
+  }
+
+  .stakeholder-page .stakeholder-copy h2,
+  .stakeholder-limit-page .stakeholder-copy .limit-notice {
+    margin-top: clamp(18px, 3vh, 22px);
+  }
+
+  .stakeholder-page .stakeholder-hero-mobile {
+    width: min(54vw, 246px);
+    margin-top: clamp(18px, 3vh, 24px);
+    margin-bottom: clamp(20px, 3vh, 26px);
+  }
+
+  .stakeholder-page .stakeholder-copy p {
+    margin-bottom: 10px;
+  }
+
+  .stakeholder-page .stakeholder-cta,
+  .stakeholder-limit-page .limit-cta {
+    margin-top: clamp(24px, 4vh, 32px);
+  }
+
+  .stakeholder-page .collector-footer,
+  .stakeholder-limit-page .collector-footer {
+    margin-top: clamp(28px, 4.5vh, 36px);
+  }
+}

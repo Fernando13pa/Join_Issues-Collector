@@ -14,10 +14,10 @@
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.3,
       "position": [
-        -704,
-        -32
+        -848,
+        256
       ],
-      "id": "78575dd0-f1f2-4d78-a01c-aa3c5801df46",
+      "id": "7b70882d-498f-4c32-8279-1ba907b8f4a0",
       "name": "Schedule Trigger"
     },
     {
@@ -28,11 +28,11 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.4,
       "position": [
-        -496,
-        -144
+        -640,
+        144
       ],
-      "id": "d56b5092-50a9-4db7-b329-662142be3719",
-      "name": "Alle Tasks abfragen"
+      "id": "6cf27fa7-2bfd-4f41-8195-d25ee312709b",
+      "name": "Get All Tasks"
     },
     {
       "parameters": {
@@ -41,29 +41,11 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        -304,
-        -112
+        -448,
+        176
       ],
-      "id": "7cd99f40-7960-4e2d-8ee1-c765949120e9",
-      "name": "Status -Änderungen"
-    },
-    {
-      "parameters": {
-        "method": "PATCH",
-        "url": "=https://join-issues-collector-fernando-default-rtdb.europe-west1.firebasedatabase.app/tasks/{{ $json.taskId }}.json",
-        "sendBody": true,
-        "specifyBody": "json",
-        "jsonBody": "={\n  \"lastNotifiedStatus\": \"{{ $json.status }}\"\n}",
-        "options": {}
-      },
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.4,
-      "position": [
-        352,
-        0
-      ],
-      "id": "808e78bd-65b9-46e6-8984-b883e3e7db8d",
-      "name": "LastNotifiedStatus aktualisieren"
+      "id": "7a96bf47-2abf-4e04-b342-f0ef42611a42",
+      "name": "Detect Status Changes"
     },
     {
       "parameters": {
@@ -92,11 +74,11 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        -96,
-        -112
+        -240,
+        176
       ],
-      "id": "455b22c7-9813-4a24-acf3-adfa71967968",
-      "name": "ShouldNotify prüfen"
+      "id": "5cd9c962-edf2-4b38-b939-d4a9bef29a4e",
+      "name": "Should Notify"
     },
     {
       "parameters": {
@@ -108,18 +90,36 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        144,
-        -288
+        0,
+        0
       ],
-      "id": "8f97a8d3-da5e-4ee4-a0c4-112fa5478506",
-      "name": "Status Änderung mitteilen",
+      "id": "5366072e-4331-4db1-a528-92c8cf3e8920",
+      "name": "Send Status Change Email",
       "webhookId": "8867f489-747e-4df5-94c4-de01108ef62e",
       "credentials": {
         "gmailOAuth2": {
-          "id": "TibrpBubLM1qgcJo",
+          "id": "UrtgjBI3sopGJQhZ",
           "name": "Gmail account"
         }
       }
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://join-issues-collector-fernando-default-rtdb.europe-west1.firebasedatabase.app/tasks/{{ $json.taskId }}.json",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"lastNotifiedStatus\": \"{{ $json.status }}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        208,
+        288
+      ],
+      "id": "a548bb02-83ff-46c0-af5b-6353a18abea6",
+      "name": "Update Last Notified Status"
     }
   ],
   "pinData": {},
@@ -128,63 +128,52 @@
       "main": [
         [
           {
-            "node": "Alle Tasks abfragen",
+            "node": "Get All Tasks",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Alle Tasks abfragen": {
+    "Get All Tasks": {
       "main": [
         [
           {
-            "node": "Status -Änderungen",
+            "node": "Detect Status Changes",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Status -Änderungen": {
+    "Detect Status Changes": {
       "main": [
         [
           {
-            "node": "ShouldNotify prüfen",
+            "node": "Should Notify",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "LastNotifiedStatus aktualisieren": {
-      "main": [
-        []
-      ]
-    },
-    "ShouldNotify prüfen": {
+    "Should Notify": {
       "main": [
         [
           {
-            "node": "Status Änderung mitteilen",
+            "node": "Send Status Change Email",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Update Last Notified Status",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "LastNotifiedStatus aktualisieren",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Status Änderung mitteilen": {
-      "main": [
-        [
-          {
-            "node": "LastNotifiedStatus aktualisieren",
+            "node": "Update Last Notified Status",
             "type": "main",
             "index": 0
           }
@@ -198,12 +187,12 @@
     "binaryMode": "separate",
     "availableInMCP": false
   },
-  "versionId": "3b4f76f8-c807-485a-b77a-e4448029f5b7",
+  "versionId": "226a313f-d89b-409d-8708-cf03dc4946c2",
   "meta": {
     "templateCredsSetupCompleted": true,
-    "instanceId": "670539d149468006da5479779d687d12506d12f2db4f214aa15c3fe4c19c0158"
+    "instanceId": "c64cd8161c2b5c954993713bc2443ebb6f4ae9be4b0ea679f4217f8a268ceadc"
   },
   "nodeGroups": [],
-  "id": "dMx3xBijBqlLs1kz",
+  "id": "AipfnZj8xOY51Hb7",
   "tags": []
 }
