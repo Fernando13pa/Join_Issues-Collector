@@ -13,7 +13,10 @@
 }
 
 .stakeholder-page .stakeholder-shell {
+  width: 100%;
+  max-width: 1440px;
   min-height: 100vh;
+  margin: 0 auto;
   padding: 28px 40px 82px;
 }
 
@@ -813,12 +816,6 @@
 
   .stakeholder-copy .limit-description {
     font-size: 25px;
-  }
-}
-
-@media (min-width: 901px) {
-  .collector-welcome-page .collector-footer {
-    display: none;
   }
 }
 
